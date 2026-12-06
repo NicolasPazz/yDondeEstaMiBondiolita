@@ -4,6 +4,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./App.css";
 import { stringToColor } from "./colors";
+import { escapeHtml } from "./escapeHtml";
 
 const API_URL =
   process.env.REACT_APP_API_URL || "https://ydondeestamibondiolita.onrender.com/api/bondis";
@@ -15,7 +16,7 @@ const createBondiIcon = (linea, direccion, isOutdated) => {
     html: `
       <div class="bondi-icon-container">
         <div class="bondi-icon-label" style="background-color: ${bgColor};">
-          ${linea}
+          ${escapeHtml(linea)}
         </div>
         <img src="/bus-icon.png" class="bondi-icon-img" />
         ${isOutdated ? '<img src="/clock-icon.png" class="bondi-icon-outdated" />' : ""}
