@@ -29,6 +29,8 @@ async function obtenerUbicaciones() {
 
       if (Array.isArray(data) && data.length > 0) {
         data.forEach((item) => {
+          // Leaflet throws on markers without coordinates, which breaks the whole map
+          if (!Number.isFinite(Number(item.latitude)) || !Number.isFinite(Number(item.longitude))) return;
 
           // if (ROUTES.includes(Number(item.route_id)) || AGENCIES.includes(Number(item.agency_id))) {
           ubicaciones.push({
